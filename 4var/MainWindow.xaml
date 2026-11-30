@@ -6,7 +6,7 @@
         xmlns:vm="clr-namespace:_4var.ViewModels"
         xmlns:local="clr-namespace:_4var"
         mc:Ignorable="d"
-        Title="MainWindow" Height="300" Width="400">
+        Title="Расчет топлива и цен" Height="500" Width="500">
     <Window.DataContext>
         <vm:MainWindowViewModel/>
     </Window.DataContext>
@@ -22,5 +22,10 @@
                    Text="{Binding TotalPrice, StringFormat='Стоимость: {0:F2}'}" />
         <TextBlock Text="{Binding Error, UpdateSourceTrigger=PropertyChanged}" Foreground="Red"
                    HorizontalAlignment="Center" Margin="5" />
+        <UniformGrid Width="250" Rows="1">
+            <Button Content="Рассчитать" Command="{Binding CalculateCommand}" Margin="5"/>
+            <Button Content="Сбросить" Command="{Binding ResetCommand}" Margin="5"/>
+            <Button Content="Копировать" Command="{Binding CopyCommand}" Margin="5"/>
+        </UniformGrid>
     </StackPanel>
 </Window>
